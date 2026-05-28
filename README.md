@@ -8,7 +8,7 @@ The project helps sales teams manage leads with authentication, role-based acces
 
 ## Live Links
 
-Frontend Live URL: `https://smart-dashboard-silk.vercel.app`
+Frontend Live URL: `https://dashboard-six-zeta-36.vercel.app/`
 
 Backend API URL: `https://smart-dashboard-1-x1iw.onrender.com`
 
