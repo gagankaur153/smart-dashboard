@@ -3,8 +3,6 @@ import { NextFunction, Request, Response } from "express";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const leadStatuses = ["New", "Contacted", "Qualified", "Lost"];
 const leadSources = ["Website", "Instagram", "Referral"];
-const userRoles = ["admin", "sales"];
-
 const fail = (res: Response, message: string) =>
   res.status(400).json({ message, success: false });
 
@@ -13,7 +11,7 @@ export const validateRegister = (
   res: Response,
   next: NextFunction
 ) => {
-  const { name, email, password, role } = req.body;
+  const { name, email, password } = req.body;
 
   if (!name || !email || !password) {
     return fail(res, "Name, email and password are required");
@@ -25,10 +23,6 @@ export const validateRegister = (
 
   if (String(password).length < 6) {
     return fail(res, "Password must be at least 6 characters");
-  }
-
-  if (role && !userRoles.includes(role)) {
-    return fail(res, "Role must be either admin or sales");
   }
 
   next();

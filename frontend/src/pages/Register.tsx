@@ -13,7 +13,6 @@ const Register = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState<"sales" | "admin">("sales");
   const [loading, setLoading] = useState(false);
 
   const submitHandler = async (e: React.FormEvent) => {
@@ -25,8 +24,7 @@ const Register = () => {
       await api.post("/auth/register", {
         name,
         email,
-        password,
-        role
+        password
       });
 
       toast.success("Registration successful");
@@ -149,19 +147,6 @@ const Register = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-          </label>
-
-          <label className="mt-4 block text-sm font-semibold text-slate-700">
-            Role
-
-            <select
-              className={inputClass}
-              value={role}
-              onChange={(e) => setRole(e.target.value as "sales" | "admin")}
-            >
-              <option value="sales">Sales User</option>
-              <option value="admin">Admin</option>
-            </select>
           </label>
 
           <button

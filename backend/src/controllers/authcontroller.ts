@@ -13,7 +13,7 @@ const cookieOptions = {
 };
 
 export const register = async (req: Request, res: Response) => {
-  const { name, email, password, role } = req.body;
+  const { name, email, password } = req.body;
 
   const existingUser = await User.findOne({ email });
 
@@ -27,7 +27,7 @@ export const register = async (req: Request, res: Response) => {
     name,
     email,
     password: hashedPassword,
-    role: role || "sales"
+    role: "sales"
   });
 
   return res.status(201).json({
