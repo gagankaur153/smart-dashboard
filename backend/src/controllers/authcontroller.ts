@@ -5,6 +5,12 @@ import User from "../models/usermodel";
 import { AuthRequest } from "../middlewares/authmiddleware";
 import { AppError } from "../middlewares/errormiddleware";
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" as const : "lax" as const,
+  maxAge: 7 * 24 * 60 * 60 * 1000
+};
 
 export const register = async (req: Request, res: Response) => {
   const { name, email, password, role } = req.body;
@@ -56,12 +62,8 @@ export const login = async (req: Request, res: Response) => {
     { expiresIn: "7d" }
   );
 
-  res.cookie("smartleadtoken", token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000
-  });
+  res.cookie("smartleadtoken", token, cookieOptions
+  );
 
   return res.status(200).json({
     message: "Login successful",
@@ -87,11 +89,7 @@ export const getMe = async (req: AuthRequest, res: Response) => {
   });
 };
 export const logout = (req: Request, res: Response) => {
-  res.clearCookie("smartleadtoken", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
-  });
+  res.clearCookie("smartleadtoken",  cookieOptions );
 
   return res.status(200).json({
     message: "Logout successful"

@@ -2,17 +2,32 @@
 
 A full-stack Lead Management Dashboard built with the MERN stack and TypeScript.
 
+The project helps sales teams manage leads with authentication, role-based access control, advanced filtering, searching, sorting, pagination, and CSV export functionality.
+
+---
+
+## Live Links
+
+Frontend Live URL: `https://smart-dashboard-silk.vercel.app`
+
+Backend API URL: `https://smart-dashboard-1-x1iw.onrender.com`
+
+Note: The backend is hosted on Render free tier, so the first request may take a few seconds if the server is inactive.
+
+---
+
 ## Tech Stack
 
-Frontend:
+### Frontend
 - React.js
 - TypeScript
 - Tailwind CSS
 - React Router DOM
 - Axios
 - React Toastify
+- Vite
 
-Backend:
+### Backend
 - Node.js
 - Express.js
 - TypeScript
@@ -22,6 +37,8 @@ Backend:
 - bcryptjs
 - Cookie Parser
 - CORS
+
+---
 
 ## Features
 
@@ -37,172 +54,34 @@ Backend:
 - Backend pagination with 10 records per page
 - Loading and empty states in UI
 - CSV export for admin users
+- Responsive dashboard UI
+- Reusable frontend components
 - Docker setup for frontend, backend and MongoDB
+
+---
 
 ## RBAC Rules
 
-Admin:
+### Admin
 - Can view all leads
 - Can update and delete any lead
 - Can export all leads as CSV
 
-Sales user:
+### Sales User
 - Can create leads
 - Can view only leads created by them
 - Can update/delete only their own leads
 - Cannot export CSV
 
+---
+
 ## Environment Variables
 
-Backend: `backend/.env`
+### Backend: `backend/.env`
 
 ```env
 PORT=3000
-MONGO_URI=mongodb://localhost:27017/smartleads
+MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 CLIENT_URL=http://localhost:5173
-```
-
-Frontend: `frontend/.env`
-
-```env
-VITE_API_URL=http://localhost:3000/api
-```
-
-## Local Setup
-
-Install backend dependencies:
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-Install frontend dependencies:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open the frontend at:
-
-```bash
-http://localhost:5173
-```
-
-## Docker Setup
-
-Run the complete project with MongoDB:
-
-```bash
-docker compose up --build
-```
-
-Services:
-- Frontend: `http://localhost:5173`
-- Backend API: `http://localhost:3000/api`
-- MongoDB: `mongodb://localhost:27017`
-
-Stop containers:
-
-```bash
-docker compose down
-```
-
-Remove MongoDB volume as well:
-
-```bash
-docker compose down -v
-```
-
-## API Documentation
-
-Auth:
-
-```http
-POST /api/auth/register
-POST /api/auth/login
-GET /api/auth/me
-POST /api/auth/logout
-```
-
-Register body:
-
-```json
-{
-  "name": "Admin User",
-  "email": "admin@example.com",
-  "password": "secret123",
-  "role": "admin"
-}
-```
-
-Login body:
-
-```json
-{
-  "email": "admin@example.com",
-  "password": "secret123"
-}
-```
-
-Leads:
-
-```http
-GET /api/leads
-GET /api/leads/:id
-POST /api/leads
-PUT /api/leads/:id
-DELETE /api/leads/:id
-GET /api/leads/export/csv
-```
-
-Lead body:
-
-```json
-{
-  "name": "Rahul Sharma",
-  "email": "rahul@example.com",
-  "status": "Qualified",
-  "source": "Instagram"
-}
-```
-
-Query examples:
-
-```http
-GET /api/leads?status=Qualified&source=Instagram&search=rahul&sort=latest&page=1
-GET /api/leads?sort=oldest&page=2
-```
-
-Pagination response includes:
-
-```json
-{
-  "pagination": {
-    "totalLeads": 25,
-    "currentPage": 1,
-    "totalPages": 3,
-    "limit": 10
-  }
-}
-```
-
-## Build Checks
-
-Backend:
-
-```bash
-cd backend
-npm run build
-```
-
-Frontend:
-
-```bash
-cd frontend
-npm run build
-```
+NODE_ENV=development
